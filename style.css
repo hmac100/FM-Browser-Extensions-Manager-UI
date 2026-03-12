@@ -1,0 +1,549 @@
+* { 
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: 'NotoSans'; 
+  src: url('assets/fonts/NotoSans-VariableFont_wdth\,wght.ttf') format('truetype'); 
+}
+
+:root {
+/* ---------- COLOR PALETTE ---------- */
+--neutral-900: hsl(227, 75%, 14%);
+--neutral-800: hsl(226, 25%, 17%);
+--neutral-700: hsl(225, 23%, 24%);
+--neutral-600: hsl(226, 11%, 37%);
+--neutral-300: hsl(0, 0%, 78%);
+--neutral-200: hsl(217, 61%, 90%);
+--neutral-100: hsl(0, 0%, 93%);
+--neutral-0: hsl(200, 60%, 99%);
+
+--red-400: hsl(3, 86%, 64%);
+--red-500: hsl(3, 71%, 56%);
+--red-700: hsl(3, 77%, 44%);
+
+
+/* ---------- SEMANTIC COLORS light-theme  ---------- */
+
+--bg-page: var(--neutral-100);
+--bg-card: var(--neutral-0);
+--text-primary: var(--neutral-900);
+--text-secondary: var(--neutral-600);
+--border-color: var(--neutral-200);
+--accent: var(--red-500);
+--accent-hover: var(--red-700);
+--gradient-bg: linear-gradient(180deg,#EBF2FC 0%,#EEF8F9 100%);
+--toggle-theme-btn :var(--neutral-100);
+--bg-slider: hsl(240, 1%, 78%);
+--btn-hover:var(--red-500);
+
+/* --btn-focus:;
+--btn-active:; */
+}
+
+
+/* ---------- SEMANTIC COLORS dark -theme  ---------- */
+
+[data-theme="dark"] {
+
+--bg-page: var(--neutral-900);
+--bg-card: var(--neutral-800);
+--text-primary: var(--neutral-0);
+--text-secondary: var(--neutral-300);
+--border-color: var(--neutral-600);
+--gradient-bg: linear-gradient(180deg,#040918 0%,#091540 100%);
+--toggle-theme-btn:var(--neutral-700);
+--bg-slider:hsl(223, 11%, 36%);
+--btn-hover:var(--red-500);
+/* --btn-focus:;
+--btn-active:; */
+
+
+h1{
+  color: #fff;
+}
+
+ .card-info > .card-title {
+  color: #fff;
+  font-size: 1.3rem;
+ }
+
+.logo-text {
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: white; 
+  display: block;  
+  position: absolute;
+  left: 55px;        
+  top: 50%;
+  transform: translateY(-50%); 
+}
+
+.header-container {
+  border: none;
+  box-shadow: none;
+}
+
+.theme-toggle {
+  background: var(--toggle-theme-btn)
+}
+
+.theme-toggle:hover {
+  background: hsl(224, 12%, 36%);
+}
+
+.remove-btn:hover{
+    border:1.8px solid var(--red-500);
+}
+.remove-btn:focus{
+background: hsl(224, 12%, 36%);
+ border:1.8px solid hsl(224, 12%, 36%);
+}
+
+
+.filter-btn,
+.extension-card {
+  box-shadow: none;
+  border:1.3px solid var(--border-color);
+}
+}
+
+
+/* ========================================================= */
+
+
+body { 
+  font-family: 'NotoSans', sans-serif; 
+  background: var(--gradient-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  min-height: 100vh;
+
+}
+
+body, 
+.header-container, 
+.extension-card, 
+.filter-btn, 
+.theme-toggle {
+  transition: background-color 0.3s ease, 
+              color 0.3s ease, 
+              border-color 0.3s ease, 
+              box-shadow 0.3s ease;
+}
+
+
+main {
+  display: grid;
+  grid-template-columns: 1fr; /* mobile: single column */
+  gap: .8rem;
+  width: 100%;
+  max-width: 1200px;
+  padding: 1rem;
+}
+
+
+h1,h2{
+  color: var(--Primary700);
+}
+
+h2 {
+  margin-bottom: .3rem;
+}
+
+.header-container{
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ background: var(--bg-card);
+ border:1.8px solid var(--border-color);
+ border-radius: 18px;
+ padding: .5rem .8rem;
+ box-shadow: 0px 2px 5px var(--border-color);
+}
+
+.logo-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-text {
+  display: none;
+}
+
+.theme-toggle{ 
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: var(--neutral-100);
+  border: none;
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  background: var(--neutral-300);
+}
+
+.theme-toggle:focus {
+   box-shadow: 
+ 0 0 0 3px var(--bg-card), 
+ 0 0 0 5px var(--red-500);
+ border: 1.8px solid transparent;
+ outline: none;
+}
+  .extension-filters {
+   display: flex;
+   flex-direction: column;
+   text-align: center;
+   gap: 1.2rem;
+   padding: 1.5rem 0;
+  }
+
+  .btns-container {
+   display: flex;
+   flex-direction: row;
+   justify-content: center;
+   gap:.8rem; 
+  }
+
+
+.filter-btn {  
+  text-align: center;
+  border:1.8px solid var(--border-color);
+  background: var(--bg-card);
+  padding: .6rem 1.2rem;
+  color: var(--text-primary);
+  font-size: 1.3rem;
+  font-weight: 300;
+  border-radius: 25px;
+  box-shadow: 0px 2px 5px var(--border-color);
+  cursor: pointer;
+}
+
+.filter-btn:hover { 
+  background:var(--accent);
+  color:var(--neutral-0);
+}
+
+
+.extension-card {
+  display: flex;
+  flex-direction: column;
+  background:var(--bg-card);
+  border:1.8px solid var(--border-color);
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0px 2px 5px var(--border-color);
+  min-height: 150px;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  text-align: center;
+}
+
+ .card-logo {
+   width:54px ;
+   height: 54px;
+}
+
+.card-header{
+  display: flex; 
+}
+
+ .card-info > .card-title {
+  font-size: 1.3rem;
+ }
+
+.card-info {
+  text-align: left;
+  margin-left: 1rem;
+  font-weight: 400;
+}
+
+ .extension-card .card-title {
+ color: var(--text-primary);
+}
+
+.card-text{
+ color:var(--text-secondary);
+ font-size: .9rem;
+}
+
+
+.card-footer{
+ display: flex;
+ flex-direction: row;
+ width: 100%;
+ justify-content: space-between;
+ padding-top: 2rem;
+ align-items: center;
+}
+
+
+.remove-btn {
+  border:1.8px solid var(--border-color);
+  background: none;
+  padding: 8px 5px;
+  color: var(--text-secondary);
+  width: 88px;
+  font-size: .9rem;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+.filter-btn:hover,
+.remove-btn:hover { 
+ background :var(--red-500);
+} 
+.remove-btn:hover {
+  color: var(--bg-card);
+}
+
+.filter-btn:focus,
+.remove-btn:focus { 
+ box-shadow: 
+ 0 0 0 3px var(--bg-card), 
+ 0 0 0 5px var(--red-500);
+ border: 1.8px solid transparent;
+ outline: none;
+} 
+
+.filter-btn:active {
+
+  background: var(--red-700);
+}
+.remove-btn:focus {
+  background:hsl(0, 0%, 93%);
+   color: var(--text-secondary);
+}
+
+
+.ext-toggle {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 20px;
+  margin: 8px;
+}
+
+/* hide default checkbox */
+  .ext-toggle input {
+  position: absolute;
+  opacity: 0;
+  top: 0;
+  left: 0;
+  width: 100%; /* Cover the toggle area */
+  height: 100%;
+  cursor: pointer;
+  z-index: 1; /* Sit on top of the slider */
+ } 
+
+ .ext-toggle input:focus + .slider {
+  outline: none; /* Hide default browser ring */
+  box-shadow: 
+    0 0 0 3px var(--bg-card), /* The "Gap" - matches card background */
+    0 0 0 5px var(--red-500); /* The red border */
+}
+
+
+/* toggle slider  */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  top: 0;left: 0;right: 0;bottom: 0;
+  background:var(--bg-slider) ;
+  transition: .4s;
+  border-radius: 34px;
+  padding-left: 4px;
+  
+}
+/*  slider circle */
+.slider:before {
+  content: "";
+  height: 16px;
+  width: 16px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+/* Background color when checked */
+input:checked + .slider {
+ background: var(--accent);
+ 
+}
+
+/* Move the knob when checked */
+input:checked + .slider:before {
+  transform: translateX(17px);
+}
+
+ .ext-toggle input:hover + .slider{
+  background: var(--red-500)
+ }
+
+
+ /* ======================MEDIA QUERIES================================= */
+@media screen and (min-width: 600px) {
+
+  body {
+      padding-top: 2rem;
+  }
+
+   main {
+    grid-template-columns: repeat(2, 1fr);
+   }
+
+   .header-container {
+      margin-bottom: 2rem;
+ }
+
+    .header-container,
+    .extension-filters {
+       grid-column: 1 / -1; /* full-width rows */
+       flex-direction: row;
+       justify-content: space-between;
+    }
+    .card-footer {
+      margin-top: auto;
+    }
+
+    
+  }
+  
+  
+  @media screen and (min-width: 1000px) {
+    
+    main {
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));       
+    }
+   
+    .extension-card:nth-of-type(7) .card-text{
+       margin-bottom: -2rem;
+    }
+ }
+ 
+
+
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*   
+.card-footer{
+ display: flex;
+ justify-content: space-between;
+ padding-top: 2rem;
+ align-items: center;
+}
+
+
+button, .remove-btn {
+border: none;
+padding: 10px;
+border-radius: 25px;
+cursor: pointer;
+}
+
+.card-text {
+  color: var(--Primary400);
+}
+
+.remove-btn {
+  border: 1px solid var(--Primary600);
+  background: none;
+  padding: 10px 5px;
+  color: var(--Primary600);
+  width: 88px;
+  font-size: 1rem;
+  font-weight: 700;
+} */
+
+
+/* .ext-toggle {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 26px;
+} */
+/* Hide default checkbox */
+/* .switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+} */
+
+/* The track of the slider */
+/* .slider {
+  position: absolute;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  top: 0;left: 0;right: 0;bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 34px;
+  padding-left: 4px;
+} */
+/*  circle */
+/* .slider:before {
+ 
+  content: "";
+  height: 20px;
+  width: 20px;
+ 
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+} */
+/* Background color when checked */
+/* input:checked + .slider {
+  background:var(--Accent700)
+} */
+
+/* Move the knob when checked */
+/* input:checked + .slider:before {
+  transform: translateX(22px);
+} */
